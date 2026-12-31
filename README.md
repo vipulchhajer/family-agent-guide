@@ -8,6 +8,8 @@ Going from single player to multiplayer is what made it useful.
 
 This repo is **one way we did it**, written so you (or your AI) can decide what fits your household and build your own. It isn't the only way or the authoritative way.
 
+It's a personal project, shared as is. It isn't security, financial or legal advice, so check anything that matters for your own household.
+
 ## Why this matters
 
 A shared agent helps most with tasks where:

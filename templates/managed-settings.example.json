@@ -17,8 +17,8 @@
   },
   "permissions": {
     "_comment": "The agent runs unattended, so a permission prompt would freeze it. Allow only the folders it must read outside its work folder (for example the chat add-on's inbox for shared photos, not the folder that holds the bot token).",
-    "additionalDirectories": ["/var/lib/family-notes", "/home/agent/.claude/channels/telegram/inbox"],
-    "allow": ["Read(//var/lib/family-notes/**)", "Read(//home/agent/.claude/channels/telegram/inbox/**)"],
+    "additionalDirectories": ["/var/lib/note-taker", "/home/agent/.claude/channels/telegram/inbox"],
+    "allow": ["Read(//var/lib/note-taker/**)", "Read(//home/agent/.claude/channels/telegram/inbox/**)"],
     "deny": [
       "Read(~/.claude/channels/telegram/.env)",
       "Bash(env)",

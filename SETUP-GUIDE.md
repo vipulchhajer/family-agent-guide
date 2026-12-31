@@ -77,7 +77,7 @@ We wanted the rules that matter to live in code, not in the AI's judgment. An AI
 - **It fails closed.** If the referee crashes, hangs or can't start, the action is blocked.
 - **It checks writes against an approved plan exactly.** A changed value after approval is blocked. An approved plan can't be replayed.
 - **It handles categories of tools.** For example: any phone-calling tool needs a yes per call; calendar events with guests need a yes because the invite emails outsiders; deleting a sheet tab is never allowed.
-- **Choice: tools it has no rule for.** Ours lets them through and blocks whole risky categories instead. A safer default is to block any new tool until you've written a rule for it. Whichever you pick, add a rule before you connect a new tool.
+- **Choice: tools it has no rule for.** You can block any tool the referee has no rule for, which is the safer default, or allow unknown tools and block whole risky categories instead. Whichever you pick, add a rule before you connect a new tool.
 
 ### The note-taker
 
@@ -154,7 +154,7 @@ An unattended agent fails quietly. Most of our work after launch went here.
 4. **Write the house rules** for the agent: who it works for, how to ask for a yes, what it must never do. See [templates/agent-house-rules.md](templates/agent-house-rules.md).
 5. **Connect the first chore against a test copy.** Our first spend review wrote to a copy of our budget spreadsheet. Switch to the real one after it works.
 6. **Add the alerts** above.
-7. **Grow slowly.** Add the next job once the first one is boring. Ours went from spending to the calendar, reminders, helper sheets and docs, forwarded email, and phone calls to businesses.
+7. **Grow slowly.** Add the next job once the first one is boring. Ours went from spending to the calendar, reminders, shared sheets and docs, and forwarded email.
 8. **Maintain it from a personal computer,** not a work laptop. Start a new Claude Code session for each change.
 
 ---

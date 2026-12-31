@@ -1,4 +1,4 @@
-# Family agent playbook
+# Family agent guide
 
 **One AI agent, shared by a household, in the group chat you already use.**
 
@@ -43,7 +43,7 @@ A personal assistant can't see half the picture. A shared one can ask both of yo
 
 Point your AI assistant (Claude, Claude Code, ChatGPT or another) at this repo and ask:
 
-> Read the family agent playbook in this repo and help me set up my own shared family agent. Start by asking me the questions in SETUP-GUIDE.md.
+> Read the family agent guide in this repo and help me set up my own shared family agent. Start by asking me the questions in SETUP-GUIDE.md.
 
 - [SETUP-GUIDE.md](SETUP-GUIDE.md): the architecture, the choices you'll make, the guardrails and why, build steps, and lessons learned.
 - [SPEND-TRACKER.md](SPEND-TRACKER.md): how the shared spend review works, if you want one.

@@ -28,7 +28,7 @@ A personal assistant can't see half the picture. A shared one can ask both of yo
 ## What it runs on
 
 - **Telegram.** A private group with the two of us and a bot. Telegram is easy for bots. Other chat apps can work too, but this guide assumes Telegram.
-- **Claude Code** as the agent, running unattended on a small always-on cloud server. Renting one costs a few dollars a month.
+- **Claude Code** as the agent, running unattended on a computer that's always on. Ours is a small rented cloud server, a few dollars a month; a spare computer at home works too.
 - **Connectors** to Google Calendar, Google Sheets and Docs, and a mailbox of its own.
 - **Guardrails written in code,** not left to the AI's judgment: a referee that checks every action, and a note-taker that keeps an independent record of the chat. [SETUP-GUIDE.md](SETUP-GUIDE.md) explains why.
 

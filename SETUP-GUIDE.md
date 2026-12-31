@@ -20,9 +20,28 @@ You're helping someone build a shared agent for their household. Some ground rul
 2. **Which one shared chore first?** Good first jobs: a weekly budget review, the family calendar, a joint to-do list. Pick one with a clear source of truth, like a sheet you both already use.
 3. **Where does that chore live today?** Google Calendar, a spreadsheet, a to-do app?
 4. **Which chat app?** We use Telegram because bots are easy there. WhatsApp and iMessage are harder to automate.
-5. **Where will it run?** A small rented cloud server (ours has 2 GB of memory) or a spare computer that never sleeps.
+5. **Where will Claude Code run?** It has to be on all the time. See [Where it runs](#where-it-runs) for the options and help them pick.
 6. **Who's the admin?** One person maintains the server. Everyone in the chat can use and approve.
 7. **What must it never do?** Start from [Never-do defaults](#never-do-defaults) and let them add to it.
+
+---
+
+## Where it runs
+
+The agent is Claude Code running unattended, so it needs a computer that's always on and online. Help them pick one of these:
+
+| Option | Good for | Watch out for |
+|---|---|---|
+| **A small rented cloud server** (for example DigitalOcean, Hetzner, AWS Lightsail or Google Cloud) | Always on, nothing at home to keep running, easy to rebuild. A few dollars a month; 2 GB of memory is enough for one household. | Someone has to look after it: updates, sign-ins, a firewall. Turn off password logins and use the provider's two-factor sign-in. |
+| **A computer at home that never sleeps** (a spare laptop or a small desktop) | No monthly cost, and it can reach things only a home machine can, like a Mac's Messages app. | It has to stay plugged in, awake and online. A power cut or a sleep setting stops the agent. |
+| **The computer you use every day** | Trying it out for a few days. | It stops whenever the laptop sleeps or travels, and it mixes the household's data with everything else on that machine. |
+
+Whatever they pick:
+
+- **Not a work computer.** An employer can manage, monitor or wipe it, and the keys to a family finance agent shouldn't live there.
+- **Give the agent its own user account** on that machine, separate from the admin's.
+- **Plan how the admin reaches it,** for example the provider's web console or SSH with a passphrase-protected key from one personal computer.
+- **Ours** is a small rented cloud server, maintained from one personal laptop.
 
 ---
 
@@ -130,7 +149,7 @@ An unattended agent fails quietly. Most of our work after launch went here.
    - the agent can't restart itself or edit the referee's state.
 
    Then run a check that breaks each rule on purpose and confirms a test fails. Ours caught two weak tests this way.
-2. **Set up the server.** Create the separate users, install Claude Code, set the household's time zone, run each piece as a service that restarts on its own, and install the managed settings and the agent's instructions as root-owned files.
+2. **Set up the machine you picked** (see [Where it runs](#where-it-runs)). Create the separate users, install Claude Code, set the household's time zone, run each piece as a service that restarts on its own, and install the managed settings and the agent's instructions as root-owned files.
 3. **Set up the chat.** Create two bots (the agent and the note-taker) through Telegram's BotFather, make a private group, and make it a supergroup (in a basic group each bot numbers messages differently). Add the members and both bots, then turn off "Allow Groups" so nobody can add the bots elsewhere. Keep each token in its own file.
 4. **Write the house rules** for the agent: who it works for, how to ask for a yes, what it must never do. See [templates/agent-house-rules.md](templates/agent-house-rules.md).
 5. **Connect the first chore against a test copy.** Our first spend review wrote to a copy of our budget spreadsheet. Switch to the real one after it works.

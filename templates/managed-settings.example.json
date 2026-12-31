@@ -1,0 +1,34 @@
+{
+  "_comment": "Example Claude Code managed settings for an unattended family agent. Install as a root-owned managed-settings file so the agent's own settings can't override it. Paths, the referee command and domains are placeholders: adapt them. Check the current Claude Code docs for the managed settings location and fields.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sudo -n -u referee /opt/referee/bin/referee-gate",
+            "timeout": 15,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "_comment": "The agent runs unattended, so a permission prompt would freeze it. Allow only the folders it must read outside its work folder (for example the chat add-on's inbox for shared photos, not the folder that holds the bot token).",
+    "additionalDirectories": ["/var/lib/family-notes", "/home/agent/.claude/channels/telegram/inbox"],
+    "allow": ["Read(//var/lib/family-notes/**)", "Read(//home/agent/.claude/channels/telegram/inbox/**)"],
+    "deny": [
+      "Read(~/.claude/channels/telegram/.env)",
+      "Bash(env)",
+      "Bash(printenv*)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "network": {
+      "allowedDomains": ["api.telegram.org", "api.anthropic.com", "sheets.googleapis.com"]
+    }
+  }
+}
